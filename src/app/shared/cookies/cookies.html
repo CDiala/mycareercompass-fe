@@ -1,0 +1,26 @@
+@if (showBanner) {
+<div
+  class="fixed bottom-0 inset-x-0 bg-gray-900 text-white p-4 flex flex-col md:flex-row justify-between items-center z-50 shadow-lg"
+>
+  <div class="text-sm mb-2 md:mb-0">
+    We use cookies to improve your browsing experience, provide personalized services, and analyze
+    traffic. By clicking “Accept”, you consent to our use of cookies. Read our
+    <a href="/privacy-policy" class="underline text-blue-400">Privacy & Cookies Policy</a>.
+  </div>
+  <div class="flex gap-2">
+    <button
+      (click)="acceptCookies()"
+      class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-md text-sm font-medium"
+    >
+      Accept
+    </button>
+    <button
+      (click)="declineCookies()"
+      class="bg-gray-700 hover:bg-gray-800 px-4 py-2 rounded-md text-sm font-medium"
+    >
+      Decline
+    </button>
+  </div>
+</div>
+}
+<!-- cookie-banner.component.html -->

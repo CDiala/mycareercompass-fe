@@ -1,0 +1,165 @@
+<section id="pricing" class="section-padding bg-gray-50">
+  <div class="container-max">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Simple, Transparent Pricing</h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Choose the perfect resume review package that fits your needs and budget. All plans include
+        expert feedback and guaranteed satisfaction.
+      </p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+      @for (plan of pricingPlans; track $index) {
+      <div
+        class="card hover:shadow-medium transition-shadow duration-300 relative"
+        [class.ring-2]="plan.popular"
+        [class.ring-primary-500]="plan.popular"
+      >
+        @if (plan.popular) {
+        <!-- Popular Badge -->
+        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+          <span class="bg-primary-500 text-white px-4 py-1 rounded-full text-sm font-medium">
+            Most Popular
+          </span>
+        </div>
+        }
+
+        <!-- Plan Header -->
+        <div class="text-center mb-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ plan.name }}</h3>
+          <p class="text-gray-600 mb-6">{{ plan.description }}</p>
+
+          <!-- Price -->
+          <div class="mb-6">
+            <div class="flex items-baseline justify-center">
+              <span class="text-4xl font-bold text-gray-900">${{ plan.price }}</span>
+              <span class="text-gray-500 ml-2">/ {{ plan.period }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features List -->
+        <ul class="space-y-4 mb-8">
+          @for (feature of plan.features; track $index) {
+          <li class="flex items-start space-x-3">
+            <svg
+              class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span class="text-gray-700">{{ feature }}</span>
+          </li>
+
+          }
+        </ul>
+
+        <!-- CTA Button -->
+        <button (click)="selectPlan(plan)" class="w-full inline-block btn-primary">
+          {{ plan.cta }}
+        </button>
+      </div>
+      }
+    </div>
+
+    <!-- Additional Info -->
+    <div class="text-center">
+      <div class="bg-white rounded-2xl p-8 shadow-soft">
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">What's Included in Every Plan?</h3>
+        <div class="grid md:grid-cols-3 gap-8 mt-8">
+          <div class="text-center">
+            <div
+              class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <h4 class="font-semibold text-gray-900 mb-2">Money-Back Guarantee</h4>
+            <p class="text-gray-600">100% satisfaction guarantee or your money back</p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <h4 class="font-semibold text-gray-900 mb-2">Expert Reviewers</h4>
+            <p class="text-gray-600">Industry professionals with years of experience</p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <h4 class="font-semibold text-gray-900 mb-2">Detailed Feedback</h4>
+            <p class="text-gray-600">Comprehensive comments and actionable suggestions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="mt-16">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h3>
+        <p class="text-gray-600">
+          Get answers to common questions about our resume review services
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl p-6 shadow-soft">
+          <h4 class="font-semibold text-gray-900 mb-3">How long does the review take?</h4>
+          <p class="text-gray-600">
+            Turnaround times vary by plan: Basic (24h), Professional (48h), Premium (72h).
+          </p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-soft">
+          <h4 class="font-semibold text-gray-900 mb-3">Can I request revisions?</h4>
+          <p class="text-gray-600">
+            Yes! Basic includes 1 revision, Professional includes 2, Premium includes unlimited
+            revisions.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-soft">
+          <h4 class="font-semibold text-gray-900 mb-3">What file formats do you accept?</h4>
+          <p class="text-gray-600">We accept PDF, Word (.doc/.docx), and Google Docs formats.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-soft">
+          <h4 class="font-semibold text-gray-900 mb-3">Is my information secure?</h4>
+          <p class="text-gray-600">
+            Absolutely. We use industry-standard encryption and never share your personal
+            information.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- scroll to reviews -->
+    <span id="reviews"></span>
+  </div>
+</section>

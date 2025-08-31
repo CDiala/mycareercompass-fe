@@ -1,0 +1,145 @@
+<footer class="section-padding !py-4 bg-gray-900 text-white">
+  <div class="container-max py-12">
+    <div class="grid md:grid-cols-4 gap-8">
+      <!-- Company Info -->
+      <div class="md:col-span-2">
+        <div class="flex items-center space-x-2 mb-4">
+          <div class="w-10 h-10 p-1 bg-primary-500 rounded-full flex items-center justify-center">
+            <img src="/myCareerCompass.png" alt="" />
+          </div>
+          <span class="text-xl font-bold">MyCareerCompass</span>
+        </div>
+        <!-- <p class="text-gray-400 mb-6 max-w-md">
+          Transform your resume into success with expert reviews from industry professionals. Stand
+          out from the crowd and land your dream job.
+        </p> -->
+        <p class="text-gray-400 mb-6 max-w-md">Where Ambition Finds Direction.</p>
+        <div class="flex space-x-4">
+          @for (social of socialLinks; track $index) {
+          <a
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-10 h-10 bg-gray-800 hover:bg-primary-500 rounded-full flex items-center justify-center transition-colors duration-200 group"
+          >
+            <svg
+              class="w-5 h-5 text-gray-400 group-hover:text-white"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path [attr.d]="social.icon" />
+            </svg>
+          </a>
+          }
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li>
+            <button
+              (click)="scrollToSection('services')"
+              class="text-gray-400 hover:text-white transition-colors duration-200"
+            >
+              Services
+            </button>
+          </li>
+          <li>
+            <button
+              (click)="scrollToSection('pricing')"
+              class="text-gray-400 hover:text-white transition-colors duration-200"
+            >
+              Pricing
+            </button>
+          </li>
+          <li>
+            <button
+              (click)="scrollToSection('reviews')"
+              class="text-gray-400 hover:text-white transition-colors duration-200"
+            >
+              Reviews
+            </button>
+          </li>
+          <li>
+            <button
+              (click)="scrollToSection('contact')"
+              class="text-gray-400 hover:text-white transition-colors duration-200"
+            >
+              Contact
+            </button>
+          </li>
+          <li>
+            <button
+              (click)="navigateToBooking()"
+              class="text-gray-400 hover:text-white transition-colors duration-200"
+            >
+              Book Now
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li class="flex items-center space-x-2">
+            <svg class="w-4 h-4 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+            </svg>
+            <span>mycareercompass@yahoo.com</span>
+          </li>
+          <li class="flex items-center space-x-2">
+            <svg class="w-4 h-4 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"
+              />
+            </svg>
+            <span>+1 (587) 439-9280</span>
+          </li>
+          <li class="flex items-center space-x-2">
+            <svg class="w-4 h-4 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>MyCareerCompass, 9008 96A Avenue, Fort St John, British Columbia, Canada</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-gray-800 mt-8 pt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm">
+          © {{ currentYear }} MyCareerCompass. All rights reserved.
+        </p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a
+            href="/privacy-policy"
+            class="underline italic text-gray-400 hover:text-white text-sm transition-colors duration-200"
+          >
+            Privacy Policy
+          </a>
+          <a
+            href="/terms-of-service"
+            class="underline italic text-gray-400 hover:text-white text-sm transition-colors duration-200"
+          >
+            Terms of Service
+          </a>
+          <a
+            href="#"
+            class="underline italic text-gray-400 hover:text-white text-sm transition-colors duration-200"
+          >
+            Cookie Policy
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

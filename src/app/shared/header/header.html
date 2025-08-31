@@ -1,0 +1,108 @@
+<header class="section-padding !py-4 bg-white shadow-sm sticky top-0 z-50">
+  <div class="container-max">
+    <div class="flex items-center justify-between h-8 md:h-16">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <a href="/" class="flex items-center space-x-2">
+          <div class="w-10 h-10 p-1 bg-primary-500 rounded-full flex items-center justify-center">
+            <img src="/myCareerCompass.png" alt="" />
+          </div>
+          <span class="text-xl font-bold text-gray-900">MyCareerCompass</span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <button
+          (click)="scrollToSection('services')"
+          class="text-gray-600 hover:text-primary-600 transition-colors duration-200"
+        >
+          Services
+        </button>
+        <button
+          (click)="scrollToSection('pricing')"
+          class="text-gray-600 hover:text-primary-600 transition-colors duration-200"
+        >
+          Pricing
+        </button>
+        <button
+          (click)="scrollToSection('reviews')"
+          class="text-gray-600 hover:text-primary-600 transition-colors duration-200"
+        >
+          Reviews
+        </button>
+        <button
+          (click)="scrollToSection('contact')"
+          class="text-gray-600 hover:text-primary-600 transition-colors duration-200"
+        >
+          Contact
+        </button>
+        <button (click)="navigateToBooking()" class="btn-primary">Get Started</button>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <div class="md:hidden">
+        <button
+          (click)="toggleMenu()"
+          class="text-gray-600 hover:text-gray-900 focus:outline-none focus:text-gray-900"
+        >
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            @if (!isMenuOpen) {
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+            } @if (isMenuOpen) {
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+            }
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    @if (isMenuOpen) {
+    <div class="md:hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+        <button
+          (click)="scrollToSection('services')"
+          class="block w-full text-left px-3 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-md transition-colors duration-200"
+        >
+          Services
+        </button>
+        <button
+          (click)="scrollToSection('pricing')"
+          class="block w-full text-left px-3 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-md transition-colors duration-200"
+        >
+          Pricing
+        </button>
+        <button
+          (click)="scrollToSection('reviews')"
+          class="block w-full text-left px-3 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-md transition-colors duration-200"
+        >
+          Reviews
+        </button>
+        <button
+          (click)="scrollToSection('contact')"
+          class="block w-full text-left px-3 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-md transition-colors duration-200"
+        >
+          Contact
+        </button>
+        <button
+          (click)="navigateToBooking()"
+          class="block w-full text-left px-3 py-2 bg-primary-500 text-white hover:bg-primary-600 rounded-md transition-colors duration-200"
+        >
+          Get Started
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</header>
